@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background-color: plum;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+    }
+    .container{
+        background-color: white;
+        border-radius: 3px;
+        width: 30%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        gap: 10px;
+    }
+    button{
+        background-color:plum;
+        border-radius: 30px;
+        color: white;
+        padding: 10px;
+        width: 25%;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 0 5px 0 palevioletred;
+    }
+    .box{
+        font-family: sans-serif;
+        gap: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    img{
+        border-radius: 5px;
+        width: 300px;
+    }
+    p{
+        color: gray;
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="box">
+            <h3></h3>
+            <img src="">
+            <p></p>
+        </div>
+        <button>Get Meme</button>
+    </div>
+    <script>
+        const url = "https://meme-api.com/gimme";
+        const box = document.querySelector(".box");
+        const h3 = document.querySelector("h3");
+        const img = document.querySelector("img");
+        const p = document.querySelector("p");
+        const btn = document.querySelector("button");
+
+        async function  meme() {
+            const response = await fetch(url);
+            const data = await response.json();
+
+            h3.innerHTML = data.title;
+            img.src = data.url ;
+            p.innerHTML = data.subreddit;
+
+            console.log(data)
+        }
+        btn.addEventListener("click", meme);
+    </script>
+</body>
+</html>
